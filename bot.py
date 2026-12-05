@@ -1,6 +1,8 @@
 import os, discord, aiohttp
 from aiohttp import web
 
+MODEL = "gemini-3.5-flash-lite"
+
 async def home(request):
     return web.Response(text="Bot is alive!")
 
@@ -15,7 +17,7 @@ class MyBot(discord.Client):
         await web.TCPSite(runner, "0.0.0.0", port).start()
 
     async def ask_ai(self, prompt):
-        url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent"
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent"
         headers = {"x-goog-api-key": os.environ["GEMINI_API_KEY"]}
         body = {"contents": [{"parts": [{"text": prompt}]}]}
         async with self.session.post(url, headers=headers, json=body) as r:
